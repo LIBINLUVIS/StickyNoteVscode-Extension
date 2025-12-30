@@ -1,0 +1,112 @@
+{
+  "name": "smart-sticky-note",
+  "displayName": "Sticky Notes",
+  "description": "A VS Code extension for creating and managing sticky notes with local JSON storage",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stickyNotes.addNote",
+        "title": "Add Sticky Note",
+        "icon": "$(add)"
+      },
+      {
+        "command": "stickyNotes.editNote",
+        "title": "Edit Note",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "stickyNotes.deleteNote",
+        "title": "Delete Note",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "stickyNotes.refreshNotes",
+        "title": "Refresh Notes",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "stickyNotes.openNote",
+        "title": "Open Note"
+      }
+    ],
+    "views": {
+      "stickyNotesContainer": [
+        {
+          "id": "stickyNotesExplorer",
+          "name": "My Notes",
+          "icon": "$(note)"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "stickyNotesContainer",
+          "title": "Sticky Notes",
+          "icon": "$(note)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "stickyNotes.addNote",
+          "when": "view == stickyNotesExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "stickyNotes.refreshNotes",
+          "when": "view == stickyNotesExplorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "stickyNotes.editNote",
+          "when": "view == stickyNotesExplorer && viewItem == stickyNote",
+          "group": "inline"
+        },
+        {
+          "command": "stickyNotes.deleteNote",
+          "when": "view == stickyNotesExplorer && viewItem == stickyNote",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.74.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "webpack": "^5.103.0",
+    "webpack-cli": "^6.0.1"
+  }
+}
